@@ -11,6 +11,9 @@ const PORTA = 3000;
 app.use(cors()); // libera o front para chamar a API
 app.use(express.json()); // permite ler o conteúdo do req.body
 
+// o FRONT-END: arquivos da pasta public conversando com o back
+app.use(express.static("public"));
+
 app.use(
   session({
     secret: "chaveSecretaAdmin123", // assina o cookie
