@@ -6,7 +6,7 @@ import { sequelize } from "./config/database.js";
 import session from "express-session";
 
 const app = express();
-const PORTA = process.env.DB_PORT || 3000;
+const PORTA = process.env.PORT || 3000;
 
 app.use(cors()); // libera o front para chamar a API
 app.use(express.json()); // permite ler o conteúdo do req.body
