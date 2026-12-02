@@ -1,7 +1,12 @@
 import { Sequelize } from "sequelize";
 
-export const sequelize = new Sequelize("cardapio", "root", "admin1234", {
-  host: "localhost",
-  dialect: "mysql",
-  dialectOptions: { decimalNumbers: true },
-});
+export const sequelize = new Sequelize(
+  process.env.DB_NAME || "cardapio",
+  process.env.DB_USER || "root",
+  process.env.DB_PASSWORD || "admin1234",
+  {
+    host: process.env.DB_HOST || "localhost",
+    dialect: "mysql",
+    dialectOptions: { decimalNumbers: true },
+  },
+);

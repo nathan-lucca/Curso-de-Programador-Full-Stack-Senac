@@ -6,7 +6,7 @@ import { sequelize } from "./config/database.js";
 import session from "express-session";
 
 const app = express();
-const PORTA = 3000;
+const PORTA = process.env.DB_PORT || 3000;
 
 app.use(cors()); // libera o front para chamar a API
 app.use(express.json()); // permite ler o conteúdo do req.body
@@ -16,7 +16,7 @@ app.use(express.static("public"));
 
 app.use(
   session({
-    secret: "chaveSecretaAdmin123", // assina o cookie
+    secret: process.env.SESSION_SECRET || "chaveSecretaAdmin123", // assina o cookie
     resave: false,
     saveUninitialized: false,
     cookie: { httpOnly: true, maxAge: 1000 * 60 * 60 }, // 1 hora
